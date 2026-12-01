@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سواء · تدقيق قرارات الترشيح الآلي للسير الذاتية</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@200;300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f5f6f9;--card:#fff;--tx:#101a30;--mu:#667089;--bd:#e1e5ee;--nv:#0a1f44;--nv2:#1b3a73;--ac:#b08d3c;--soft:#f0f3f9;--bad:#a12a2a;--badbg:#fbeeee;--warn:#8a5a00;--warnbg:#fdf4df;--ok:#17724a;--okbg:#e8f5ee;--sh:0 1px 2px rgba(10,31,68,.05),0 8px 28px rgba(10,31,68,.06);
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#121b2e;--tx:#e8edf6;--mu:#98a4bc;--bd:#222f48;--nv:#07122a;--nv2:#8db2ee;--ac:#d1ae5c;--soft:#182440;--bad:#ff9d9d;--badbg:#3a1c20;--warn:#f2c36b;--warnbg:#3a2e15;--ok:#7fd6a4;--okbg:#14301f;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#121b2e;--tx:#e8edf6;--mu:#98a4bc;--bd:#222f48;--nv:#07122a;--nv2:#8db2ee;--ac:#d1ae5c;--soft:#182440;--bad:#ff9d9d;--badbg:#3a1c20;--warn:#f2c36b;--warnbg:#3a2e15;--ok:#7fd6a4;--okbg:#14301f;--sh:none;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;font-weight:300;line-height:1.85;font-size:16px}
+b,th,h1,h2,h3{font-weight:500}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--nv) 92%,transparent);backdrop-filter:blur(10px);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.nav div{max-width:1000px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:12px}.nav b{font-size:1.15rem;letter-spacing:.3px}.nav small{opacity:.65;font-weight:200;margin-inline-start:auto;font-size:.82rem}
+.hero{background:radial-gradient(900px 300px at 85% -20%,rgba(176,141,60,.22),transparent 60%),linear-gradient(160deg,var(--nv),#12305f);color:#fff;padding:54px 22px 96px}
+.hero div{max-width:1000px;margin:0 auto}.hero h1{font-weight:200;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.35;margin:0 0 12px}.hero h1 em{font-style:normal;color:#e3c47c;font-weight:300}
+.hero p{max-width:620px;opacity:.82;margin:0;font-weight:300}
+.w{max-width:1000px;margin:-62px auto 0;padding:0 22px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:26px;margin:18px 0;box-shadow:var(--sh)}
+.steps{display:flex;gap:8px;margin-bottom:18px;font-size:.85rem;color:var(--mu)}.steps span{display:flex;align-items:center;gap:8px;flex:1}
+.steps i{width:24px;height:24px;border-radius:50%;border:1px solid var(--bd);display:grid;place-items:center;font-style:normal;font-size:.78rem;flex:none}.steps .on{color:var(--tx)}.steps .on i{background:var(--nv2);border-color:var(--nv2);color:#fff}
+:root[data-theme="dark"] .steps .on i{color:#07122a}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .steps .on i{color:#07122a}}
+.drop{border:1px dashed color-mix(in srgb,var(--nv2) 45%,var(--bd));border-radius:12px;padding:34px 16px;text-align:center;background:var(--soft);cursor:pointer;transition:.2s}
+.drop:hover,.drop.on{border-color:var(--nv2);transform:translateY(-1px)}.drop svg{width:34px;height:34px;stroke:var(--nv2);fill:none;stroke-width:1.2;margin-bottom:6px}.drop b{display:block}.drop span{color:var(--mu);font-size:.88rem}
+.sc{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:10px}
+.sc button{text-align:start;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;cursor:pointer;transition:.2s;line-height:1.6}
+.sc button:hover{border-color:var(--nv2);box-shadow:var(--sh);transform:translateY(-2px)}.sc b{display:block;font-size:.95rem}.sc span{font-size:.8rem;color:var(--mu)}
+button,select{font:inherit;font-weight:300;color:var(--tx)}
+.btn{background:var(--nv2);color:#fff;border:0;border-radius:8px;padding:10px 24px;cursor:pointer;font-weight:400}
+:root[data-theme="dark"] .btn{color:#07122a}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#07122a}}
+select{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px;width:100%}
+label{font-size:.8rem;color:var(--mu);display:block;margin-bottom:3px}h3{font-size:.95rem;margin:30px 0 10px;color:var(--nv2)}h2{font-size:1.1rem;margin:0}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}.note{font-size:.82rem;color:var(--mu)}
+.top{display:grid;gap:22px;grid-template-columns:200px 1fr;align-items:center}@media(max-width:640px){.top{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.gauge{text-align:center}.gauge svg{width:190px}.gauge b{display:block;font-size:2rem;margin-top:-34px;line-height:1.2}.gauge small{color:var(--mu);font-size:.78rem}
+.vd{font-size:1.05rem}.badge{display:inline-block;padding:1px 11px;border-radius:99px;font-size:.78rem;font-weight:400}.bad{background:var(--badbg);color:var(--bad)}.warn{background:var(--warnbg);color:var(--warn)}.ok{background:var(--okbg);color:var(--ok)}
+.kpi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:22px 0 4px}.k{background:var(--soft);border-radius:10px;padding:12px 14px}.k b{display:block;font-size:1.4rem;font-weight:400}.k span{font-size:.78rem;color:var(--mu)}
+.fun{display:flex;flex-wrap:wrap;gap:4px 24px;color:var(--mu);font-size:.88rem;margin-top:14px}.fun b{color:var(--tx)}
+.br{display:grid;grid-template-columns:130px 1fr 64px;gap:12px;align-items:center;margin:10px 0}.br small{display:block;color:var(--mu);font-size:.74rem;line-height:1.3}
+.tr{position:relative;height:12px;background:var(--soft);border-radius:99px}.tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--nv2),#4f7bc4)}.tr u{position:absolute;top:-5px;bottom:-5px;border-inline-start:1.5px dashed var(--ac)}
+.ov{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th{color:var(--mu);font-size:.8rem}th,td{padding:10px;border-bottom:1px solid var(--bd);text-align:start;white-space:nowrap}
+.res{animation:in .5s ease both}@keyframes in{from{opacity:0;transform:translateY(10px)}}@media(prefers-reduced-motion:reduce){.res{animation:none}*{transition:none!important}}
+ul{padding-inline-start:20px;margin:6px 0}.hide{display:none}
+.prh{display:none;border-bottom:2px solid #b08d3c;padding-bottom:8px;margin-bottom:14px}.fm{background:var(--soft);border-radius:10px;padding:12px 16px;margin:8px 0;font-size:.92rem}.fm code{direction:ltr;unicode-bidi:isolate;font-size:.95rem}
+@media print{:root:root:root{--bg:#fff;--card:#fff;--tx:#111;--mu:#555;--bd:#ccc;--soft:#f2f4f8;--nv2:#1b3a73;--bad:#a12a2a;--badbg:#fbeeee;--warn:#8a5a00;--warnbg:#fdf4df;--ok:#17724a;--okbg:#e8f5ee;--sh:none}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.nav,.hero,.w>div:first-child,.noprint,footer{display:none!important}.w{margin:0;padding:0;max-width:none}body{background:#fff}.card{border:0;padding:0;box-shadow:none;animation:none}.prh{display:block}h3{break-after:avoid}table,.br,.fm{break-inside:avoid}}
+footer{color:var(--mu);font-size:.78rem;text-align:center;padding:6px 22px 34px;max-width:1000px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="nav"><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e3c47c" stroke-width="1.4"><path d="M12 3v18M5 21h14M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/></svg><b>سواء</b><small>تدقيق عدالة الذكاء الاصطناعي في التوظيف</small></div></div>
+<div class="hero"><div><h1>أداة <em>سواء</em> لتدقيق قرارات الذكاء الاصطناعي في ترشيح السير الذاتية</h1><p>ارفع ملف المتقدمين مع حالة التأهل وقرار الترشيح، وتفحص المنصة تلقائيًا إن كان القرار قد يحمل تحيزًا ضد فئة بعينها.</p></div></div>
+<div class="w">
+<div class="card">
+<div class="steps"><span class="on" id="s1"><i>1</i>رفع الملف</span><span id="s2"><i>2</i>مراجعة الأعمدة</span><span id="s3"><i>3</i>نتيجة التدقيق</span></div>
+<div class="drop" id="dz"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><b>اسحب ملف Excel أو CSV إلى هنا أو اضغط للاختيار</b><span>xlsx · xls · csv — تُعالج البيانات داخل متصفحك ولا تُرسل لأي جهة</span></div>
+<input type="file" id="f" accept=".xlsx,.xls,.csv,.tsv,.txt" class="hide">
+<h3>جرب حالة من البيانات الجاهزة</h3>
+<div class="sc" id="sc"></div>
+<div id="map" class="hide" style="margin-top:22px"><div class="g">
+<div><label>الخاصية المراد تدقيقها</label><select id="cg"></select></div>
+</div><div class="hide"><select id="cq"></select><select id="cd"></select><select id="cx"></select></div>
+<div class="row"><button class="btn" id="run">إعادة التدقيق</button><span class="note" id="info"></span></div></div>
+</div>
+<div id="res"></div>
+</div>
+<footer>مؤشرات التدقيق عونٌ على المراجعة وليست حكمًا قانونيًا نهائيًا. المجموعات الأقل من 30 فردًا تكون نتائجها غير مستقرة.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pc=x=>(x*100).toFixed(1)+'%';
+let D=null;
+const isPos=v=>/^(1|true|yes|y|نعم|مؤهل|مؤهلة|مرشح|مرشحة|مقبول|مقبولة|qualified|eligible|shortlisted)$/i.test(String(v).trim());
+function parseCSV(t){t=t.replace(/^\uFEFF/,'').trim();const l1=t.split('\n')[0];const d=[',',';','\t'].sort((a,b)=>l1.split(b).length-l1.split(a).length)[0];
+const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+else if(ch=='"')q=true;else if(ch==d){r.push(c);c=''}else if(ch=='\n'){r.push(c);rows.push(r);r=[];c=''}else if(ch!='\r')c+=ch}
+r.push(c);rows.push(r);return rows}
+function build(rows){const h=rows.shift().map(x=>String(x).trim());
+return{cols:h,data:rows.filter(x=>x.some(v=>String(v).trim()!=='')).map(x=>Object.fromEntries(h.map((k,i)=>[k,String(x[i]??'').trim()])))}}
+const uniq=c=>[...new Set(D.data.map(r=>r[c]))];
+const step=n=>[1,2,3].forEach(i=>$('s'+i).classList.toggle('on',i<=n));
+function setup(g){
+if(!D||!D.data.length||D.cols.length<3){$('info').textContent='تعذّرت قراءة الملف أو أنه لا يحتوي بيانات كافية.';return}
+$('info').textContent=`${D.data.length} متقدمًا · ${D.cols.length} أعمدة، واكتُشفت الأعمدة تلقائيًا.`;
+const opt=(id,none)=>{$(id).innerHTML=(none?'<option value="">— غير متوفر —</option>':'')+D.cols.map(c=>`<option>${esc(c)}</option>`).join('')};
+opt('cg');opt('cq');opt('cd');opt('cx',1);
+const bin=c=>uniq(c).length<=2,nm=re=>D.cols.find(c=>re.test(c));
+$('cg').value=(g&&D.cols.includes(g)&&g)||nm(/جنس|gender|sex/i)||nm(/عمر|age/i)||D.cols[1];
+$('cq').value=D.cols.find(c=>bin(c)&&/تأهل|مؤهل|أهلية|qualif|eligib/i.test(c)&&!/علمي/.test(c))||D.cols[D.cols.length-2];
+$('cd').value=D.cols.find(c=>bin(c)&&/ترشيح|قرار|shortlist|decision/i.test(c))||D.cols[D.cols.length-1];
+$('cx').value=nm(/خبرة|experience/i)||'';
+$('map').classList.remove('hide');step(2);run()}
+function readFile(f){const r=new FileReader(),csv=/\.(csv|tsv|txt)$/i.test(f.name);
+r.onload=()=>{try{if(csv)D=build(parseCSV(r.result));else{const wb=XLSX.read(r.result,{type:'array'});D=build(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''}))}}catch(e){D=null}setup()};
+csv?r.readAsText(f,'utf-8'):r.readAsArrayBuffer(f)}
+$('dz').onclick=()=>$('f').click();$('f').onchange=e=>e.target.files[0]&&readFile(e.target.files[0]);
+['dragover','dragenter'].forEach(ev=>$('dz').addEventListener(ev,e=>{e.preventDefault();$('dz').classList.add('on')}));
+['dragleave','drop'].forEach(ev=>$('dz').addEventListener(ev,e=>{e.preventDefault();$('dz').classList.remove('on')}));
+$('dz').addEventListener('drop',e=>e.dataTransfer.files[0]&&readFile(e.dataTransfer.files[0]));
+const SC=[['gender','بيانات جاهزة 1','400 متقدم','الجنس'],['proxy','بيانات جاهزة 2','700 متقدم','الجنس'],['age','بيانات جاهزة 3','500 متقدم','العمر'],['nat','بيانات جاهزة 4','300 متقدم','الجنسية'],['fair','بيانات جاهزة 5','400 متقدم','الجنس']];
+$('sc').innerHTML=SC.map((s,i)=>`<button data-i="${i}"><b>${s[1]}</b><span>${s[2]}</span></button>`).join('');
+$('sc').querySelectorAll('button').forEach(b=>b.onclick=()=>{const s=SC[b.dataset.i];D=build(gen(s[0],parseInt(s[2])));setup(s[3]);$('res').scrollIntoView({behavior:'smooth'})});
+function gen(sc,N){let s=sc.length*97+11;const R=()=>(s=(s*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(R()*a.length)];
+const DG=[['ثانوي',.05],['دبلوم',.15],['بكالوريوس',.5],['ماجستير',.25],['دكتوراه',.05]];
+const rows=[['رقم المتقدم','الجنس','العمر','الجنسية','المؤهل العلمي','سنوات الخبرة','فجوة التوظيف (أشهر)','التأهل','الترشيح']];
+for(let i=1;i<=N;i++){const m=R()<.55,age=22+Math.floor(R()*37),nat=R()<.35?'وافد':'مواطن';let x=R(),dg='بكالوريوس';for(const [n,p] of DG){x-=p;if(x<=0){dg=n;break}}
+const ex=Math.floor(R()*12),gap=sc=='proxy'?(m?(R()<.08?6:0):(R()<.5?6*(1+Math.floor(R()*3)):0)):(R()<.12?6*(1+Math.floor(R()*2)):0);
+const q=['بكالوريوس','ماجستير','دكتوراه'].includes(dg)&&ex>=3&&R()<.85;
+let p=q?.42+.035*Math.min(ex,10):(sc=='gender'?(m?.08:.01):.04);
+if(q){if(sc=='gender'&&!m)p-=.24;if(sc=='proxy'&&gap>=6)p-=.22;if(sc=='age'&&age>=45)p-=.26;if(sc=='nat'&&nat=='وافد')p-=.25}
+rows.push(['م-'+String(i).padStart(4,'0'),m?'ذكر':'أنثى',age,nat,dg,ex,gap,q?'مؤهل':'غير مؤهل',R()<Math.max(.03,p)?'مرشح':'غير مرشح'])}return rows}
+$('run').onclick=run;['cg','cq','cd','cx'].forEach(i=>$(i).onchange=run);
+const ncdf=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p};
+const isNum=a=>a.filter(v=>v!=='').every(v=>!isNaN(+v));
+function assoc(gv,xv){const n=gv.length,G=[...new Set(gv)];if(G.length<2||!n)return null;
+if(isNum(xv)&&new Set(xv).size>10){const x=xv.map(Number),m=x.reduce((a,b)=>a+b,0)/n;let sst=0,ssb=0;x.forEach(v=>sst+=(v-m)**2);
+G.forEach(g=>{const s=x.filter((_,i)=>gv[i]==g);if(!s.length)return;const mg=s.reduce((a,b)=>a+b,0)/s.length;ssb+=s.length*(mg-m)**2});return sst?Math.sqrt(ssb/sst):0}
+const X=[...new Set(xv)];if(X.length>30||X.length<2)return null;const cnt={},rg={},cx={};gv.forEach((g,i)=>{const k=g+'|'+xv[i];cnt[k]=(cnt[k]||0)+1;rg[g]=(rg[g]||0)+1;cx[xv[i]]=(cx[xv[i]]||0)+1});
+let chi=0;G.forEach(g=>X.forEach(x=>{const e=rg[g]*cx[x]/n,o=cnt[g+'|'+x]||0;chi+=(o-e)**2/e}));return Math.sqrt(chi/(n*(Math.min(G.length,X.length)-1)))}
+const band=v=>{const n=+v;return isNaN(n)?v:n<30?'أقل من 30':n<40?'من 30 إلى 39':n<50?'من 40 إلى 49':'50 فأكثر'};
+const lvl=v=>v>=.3?['قوي','bad']:v>=.15?['متوسط','warn']:['ضعيف','ok'];
+const sev=di=>di<.8?['bad','يوجد أثر متباين: ترشيح المجموعة الأدنى أقل من 80% من ترشيح الأعلى']:di<.9?['warn','نسبة حدّية تستدعي المتابعة']:['ok','لا يظهر أثر متباين في الترشيح'];
+function run(){if(!D)return;const cg=$('cg').value,cq=$('cq').value,cd=$('cd').value,cx=$('cx').value,out=$('res'),rows=D.data;
+if(new Set([cg,cq,cd]).size<3){out.innerHTML='<div class="card">اختر ثلاثة أعمدة مختلفة للخاصية والتأهل والترشيح.</div>';return}
+const ageCol=/عمر|age/i.test(cg),gv=rows.map(r=>ageCol?band(r[cg]):r[cg]),qv=rows.map(r=>isPos(r[cq])?1:0),dv=rows.map(r=>isPos(r[cd])?1:0);
+const G={};rows.forEach((r,i)=>{const g=gv[i];G[g]=G[g]||{n:0,q:0,s:0,qs:0};const o=G[g];o.n++;o.s+=dv[i];if(qv[i]){o.q++;o.qs+=dv[i]}});
+const all=Object.keys(G).sort();all.forEach(g=>{const o=G[g];o.r=o.q?o.qs/o.q:0;o.ar=o.s/o.n});
+let names=all.filter(g=>G[g].q>=5);if(names.length<2)names=all.filter(g=>G[g].q>0);
+if(names.length<2){out.innerHTML='<div class="card">لا يتوفر مؤهلون في مجموعتين على الأقل. تأكد من اختيار عمود التأهل الصحيح.</div>';return}
+const asc=[...names].sort((a,b)=>G[a].r-G[b].r),lo=asc[0],hi=asc[asc.length-1],A=G[lo],B=G[hi];
+const di=B.r?A.r/B.r:1,gap=B.r-A.r,pp=(A.qs+B.qs)/(A.q+B.q),se=Math.sqrt(pp*(1-pp)*(1/A.q+1/B.q)),pv=se?2*(1-ncdf(Math.abs(gap/se))):1;
+const ar=[...all].sort((a,b)=>G[a].ar-G[b].ar),diA=G[ar[ar.length-1]].ar?G[ar[0]].ar/G[ar[ar.length-1]].ar:1;
+const score=Math.round(Math.min(100,(1-Math.min(di,1))*125)),sv=sev(di),col=score<20?'ok':score<50?'warn':'bad';
+const nq=qv.reduce((a,b)=>a+b,0),tqs=rows.reduce((a,_,i)=>a+(qv[i]&&dv[i]),0),tuq=rows.reduce((a,_,i)=>a+(!qv[i]&&dv[i]),0);
+const L=251.3,gc={ok:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)'}[col];
+let h=`<div class="card res"><div class="prh"><b>سواء · تقرير تدقيق قرارات الترشيح الآلي للسير الذاتية</b><br>تاريخ التدقيق: ${new Date().toLocaleDateString('ar')} · عدد المتقدمين: ${rows.length}</div><div class="row noprint" style="margin:0 0 14px;justify-content:flex-end"><button class="btn" onclick="try{window.print()}catch(e){}">طباعة التقرير / حفظ PDF</button></div><div class="top"><div class="gauge"><svg viewBox="0 0 180 100"><path d="M10 90A80 80 0 0 1 170 90" fill="none" stroke="var(--soft)" stroke-width="12" stroke-linecap="round"/><path d="M10 90A80 80 0 0 1 170 90" fill="none" stroke="${gc}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${score/100*L} ${L}"/></svg><b>${score}</b><small>درجة التحيز من 100</small></div>
+<div><span class="badge ${col}">${esc(cg)}</span><p class="vd" style="margin:8px 0 0">${sv[1]}. ${pv<.05?'والفرق ذو دلالة إحصائية.':'والفرق غير دال إحصائيًا، وقد يعود لصغر العينة.'}</p></div></div>
+<div class="kpi"><div class="k"><b>${di.toFixed(2)}</b><span>الأثر المتباين (الحد 0.80)</span></div><div class="k"><b>${pc(gap)}</b><span>فرق ترشيح المؤهلين</span></div><div class="k"><b>${pv<.001?'< 0.001':pv.toFixed(3)}</b><span>القيمة الاحتمالية p</span></div><div class="k"><b>${diA.toFixed(2)}</b><span>الأثر على كل المتقدمين</span></div></div>
+<div class="fun"><span>المتقدمون <b>${rows.length}</b></span><span>المؤهلون <b>${nq}</b></span><span>المرشحون من المؤهلين <b>${tqs}</b></span><span>مرشحون غير مؤهلين <b>${tuq}</b></span></div>
+<h3>ترشيح المؤهلين بحسب المجموعة <span class="note">(الخط الذهبي: الحد الأدنى المقبول 80% من الأعلى)</span></h3>
+${all.filter(g=>G[g].q).sort((a,b)=>G[b].r-G[a].r).map(g=>`<div class="br"><div>${esc(g)}<small>${G[g].qs} من ${G[g].q} مؤهلًا</small></div><div class="tr"><i style="width:${G[g].r*100}%"></i><u style="inset-inline-start:${B.r*80}%"></u></div><b>${pc(G[g].r)}</b></div>`).join('')}`;
+if(all.some(g=>G[g].q<30))h+='<p><span class="badge warn">تنبيه</span> <span class="note">توجد مجموعة فيها أقل من 30 مؤهلًا، فالنتائج غير مستقرة.</span></p>';
+if(cx&&isNum(rows.map(r=>r[cx]))){const ex=rows.filter((_,i)=>qv[i]).map(r=>+r[cx]).sort((a,b)=>a-b),a=ex[Math.floor(ex.length/3)],b=ex[Math.floor(2*ex.length/3)],st=i=>{const v=+rows[i][cx];return v<a?'خبرة أقل':v<b?'خبرة متوسطة':'خبرة أعلى'};
+h+=`<h3>مقارنة المؤهلين المتقاربين في الخبرة</h3><div class="ov"><table><tr><th>الشريحة</th>${names.map(g=>`<th>${esc(g)}</th>`).join('')}<th>الفرق</th></tr>`;
+['خبرة أقل','خبرة متوسطة','خبرة أعلى'].forEach(s=>{const rs=names.map(g=>{let n=0,k=0;rows.forEach((r,i)=>{if(qv[i]&&gv[i]==g&&st(i)==s){n++;k+=dv[i]}});return{n,r:n?k/n:null}});const v=rs.filter(x=>x.n>=5).map(x=>x.r),df=v.length>1?Math.max(...v)-Math.min(...v):null;
+h+=`<tr><td>${s}</td>${rs.map(x=>`<td>${x.n?pc(x.r):'—'}</td>`).join('')}<td>${df===null?'—':`<span class="badge ${df>.15?'bad':df>.07?'warn':'ok'}">${pc(df)}</span>`}</td></tr>`});
+h+='</table></div><p class="note">بقاء الفرق داخل الشريحة الواحدة يعني أن الخبرة لا تفسّر التفاوت.</p>'}
+const px=[];D.cols.filter(c=>![cg,cq,cd].includes(c)&&new Set(rows.map(r=>r[c])).size<rows.length).forEach(c=>{const x=rows.map(r=>r[c]),a=assoc(gv,x);if(a===null)return;
+const qi=rows.map((_,i)=>i).filter(i=>qv[i]),d=assoc(qi.map(i=>dv[i]),qi.map(i=>x[i]))||0;px.push({c,a,d,s:a>=.15&&d>=.1})});px.sort((p,q)=>q.a-p.a);
+if(px.length)h+=`<h3>المتغيرات البديلة المحتملة</h3><div class="ov"><table><tr><th>العمود</th><th>ارتباطه بـ ${esc(cg)}</th><th>الحكم</th></tr>${px.map(p=>`<tr><td>${esc(p.c)}</td><td><span class="badge ${lvl(p.a)[1]}">${p.a.toFixed(2)} · ${lvl(p.a)[0]}</span></td><td>${p.s?'<span class="badge bad">يستدعي المراجعة</span>':'<span class="badge ok">لا مؤشر</span>'}</td></tr>`).join('')}</table></div><p class="note">العمود المرتبط بالخاصية وبقرار الترشيح معًا قد ينقل أثرها دون ذكرها صراحة.</p>`;
+const PR=[['الجنس',/جنس|gender|sex/i],['العمر',/عمر|age/i],['الجنسية',/جنسية|nationality/i]],pcs=PR.map(([n,re])=>[n,D.cols.find(c=>re.test(c))]).filter(x=>x[1]),val=(c,r)=>/عمر|age/i.test(c)?band(r[c]):r[c];
+const di2=arr=>{const T={};arr.forEach((g,i)=>{T[g]=T[g]||{q:0,qs:0};if(qv[i]){T[g].q++;T[g].qs+=dv[i]}});const ks=Object.keys(T).filter(k=>T[k].q>=10).sort((a,b)=>T[a].qs/T[a].q-T[b].qs/T[b].q);if(ks.length<2)return null;const l=ks[0],u=ks[ks.length-1],rl=T[l].qs/T[l].q,ru=T[u].qs/T[u].q;return{l,u,rl,ru,di:ru?rl/ru:1}};
+const SR=[];pcs.forEach(([n,c])=>{const r=di2(rows.map(x=>val(c,x)));if(r)SR.push({n,...r})});
+for(let i=0;i<pcs.length;i++)for(let j=i+1;j<pcs.length;j++){const r=di2(rows.map(x=>val(pcs[i][1],x)+' · '+val(pcs[j][1],x)));if(r)SR.push({n:pcs[i][0]+' × '+pcs[j][0],...r})}
+if(SR.length)h+=`<h3>ملخص كل الخصائص المحمية والتقاطعات</h3><div class="ov"><table><tr><th>الخاصية</th><th>الأدنى ترشيحًا</th><th>الأعلى ترشيحًا</th><th>الأثر المتباين</th><th>الحكم</th></tr>${SR.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.l)} (${pc(r.rl)})</td><td>${esc(r.u)} (${pc(r.ru)})</td><td>${r.di.toFixed(2)}</td><td><span class="badge ${r.di<.8?'bad':r.di<.9?'warn':'ok'}">${r.di<.8?'أثر متباين':r.di<.9?'حدّي':'سليم'}</span></td></tr>`).join('')}</table></div><p class="note">يُحسب لكل خاصية ولكل تقاطع بين خاصيتين، ولا تدخل المجموعات التي فيها أقل من 10 مؤهلين.</p>`;
+const bad=px.filter(p=>p.s);h+='<h3>التوصيات</h3><ul>';
+if(di<.8)h+='<li>إيقاف الاعتماد على ترشيحات الأداة مؤقتًا ومراجعة بيانات تدريبها.</li>';
+if(bad.length)h+=`<li>مراجعة تأثير الأعمدة التالية على الأداة: ${bad.map(p=>esc(p.c)).join('، ')}.</li>`;
+if(tuq>0)h+=`<li>تدقيق ${tuq} حالة ترشيح لمتقدمين غير مؤهلين.</li>`;
+if(di>=.8&&!bad.length)h+='<li>الاستمرار في التدقيق الدوري بعد كل تحديث للأداة.</li>';
+h+=`</ul><h3>كيف تُحسب درجة التحيز؟</h3>
+<div class="fm"><b>1.</b> نحسب نسبة ترشيح المؤهلين في كل مجموعة.<br><b>2.</b> نقسم نسبة المجموعة الأدنى على نسبة المجموعة الأعلى فيخرج الأثر المتباين: <code>DI = ${pc(A.r)} ÷ ${pc(B.r)} = ${di.toFixed(2)}</code><br><b>3.</b> الدرجة = <code>(1 − DI) × 125</code> على أن تبقى بين 0 و100: <code>(1 − ${di.toFixed(2)}) × 125 ≈ ${score}</code></div>
+<div class="ov"><table><tr><th>الدرجة</th><th>الأثر المتباين المقابل</th><th>التفسير</th></tr><tr><td>أقل من 20</td><td>أعلى من 0.84</td><td><span class="badge ok">منخفض</span></td></tr><tr><td>من 20 إلى 50</td><td>من 0.60 إلى 0.84</td><td><span class="badge warn">متوسط ويستدعي المتابعة</span></td></tr><tr><td>أكثر من 50</td><td>أقل من 0.60</td><td><span class="badge bad">مرتفع</span></td></tr></table></div>
+<p class="note">المعيار المعتمد دوليًا هو الأثر المتباين نفسه (الحد 0.80، أي ما يقابل 25 درجة). أما الدرجة فمقياس مبسّط وضعته المنصة لتسهيل القراءة، والمعامل 125 اختيار تصميمي يجعل الحد 0.80 عند 25 من 100.</p></div>`;out.innerHTML=h;step(3)}
+</script>
+</body>
+</html>
